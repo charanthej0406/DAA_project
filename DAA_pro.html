@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Algorithm Explorer • 0/1 Knapsack Cargo & Resource Packing</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- 1. Header (Clean title, subtitle, and badge; no copy-HTML button) -->
+  <header class="bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-xl bg-indigo-600 flex items-center justify-center shadow-inner shrink-0">
+          <!-- Cargo Cube SVG Icon -->
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Algorithm Explorer</h1>
+          <p class="text-xs sm:text-sm text-slate-300 font-medium">0/1 Knapsack Cargo &amp; Resource Packing</p>
+        </div>
+      </div>
+
+      <div class="self-start sm:self-auto">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
+          <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+          4 Algorithmic Approaches
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Non-blocking Toast Banner (Replaces alert()) -->
+  <div id="toastBanner" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm transition-all">
+    <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+    <span id="toastMessage">Notification</span>
+  </div>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+
+    <!-- 2. Problem Overview Section (3 clear cards) -->
+    <section class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 sm:p-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 border-b border-slate-100">
+        <div>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">Problem Overview &amp; Real-World Context</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Comparing exhaustive, greedy, branch-and-bound, and dynamic programming paradigms on the exact same dataset.</p>
+        </div>
+        <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 self-start md:self-auto">
+          Combinatorial Optimization • NP-Complete
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+        <!-- Card 1: What the Problem Is -->
+        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/80">
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <span class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-sm">01</span>
+            <h3 class="font-bold text-slate-900 text-base">What the Problem Is</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            The <strong>0/1 Knapsack Problem</strong> asks: given a fixed weight or capacity limit <em>W</em> and a set of <em>n</em> indivisible items—each with a weight and a value—each item can either be <strong>taken once (1)</strong> or <strong>left behind (0)</strong> to maximize total value without exceeding <em>W</em>.
+          </p>
+        </div>
+
+        <!-- Card 2: Why It Matters in Real Life -->
+        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/80">
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold text-sm">02</span>
+            <h3 class="font-bold text-slate-900 text-base">Why It Matters in Real Life</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Constrained selection powers real systems: allocating memory-bound containers onto <strong>cloud VM servers</strong>, loading <strong>emergency drone cargo</strong> under strict payload limits, optimizing <strong>freight container logistics</strong>, and selecting high-ROI projects in <strong>capital budgeting</strong>.
+          </p>
+        </div>
+
+        <!-- Card 3: What This Program Computes -->
+        <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/80">
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <span class="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center font-bold text-sm">03</span>
+            <h3 class="font-bold text-slate-900 text-base">What This Program Computes</h3>
+          </div>
+          <p class="text-sm text-slate-600 leading-relaxed">
+            Given your capacity and item list, this app simultaneously runs <strong>4 distinct algorithms</strong>—computing the selected subset, maximum value achieved, weight utilization, asymptotic Big-O complexity, and live execution runtime in milliseconds.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Interactive Workspace -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
+      <!-- 3. Interactive Input Form & Validation (Left 5 Columns) -->
+      <section class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-6">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900">1. Configure Problem Data</h2>
+          <p class="text-xs text-slate-500 mt-1">Select a preset scenario or customize capacity and items. All 4 algorithms update automatically.</p>
+        </div>
+
+        <!-- Quick Presets -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Quick Presets</label>
+          <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 xl:grid-cols-3 gap-2">
+            <button type="button" id="presetClassicBtn" class="px-3 py-2.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 transition text-left sm:text-center">
+              📦 Classic Cargo (Cap: 10)
+            </button>
+            <button type="button" id="presetGreedyTrapBtn" class="px-3 py-2.5 rounded-xl text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 transition text-left sm:text-center" title="Demonstrates where Greedy fails ($160) while Optimal finds $220">
+              ⚠️ Greedy Trap (Cap: 50)
+            </button>
+            <button type="button" id="presetCloudVmBtn" class="px-3 py-2.5 rounded-xl text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 transition text-left sm:text-center">
+              ☁️ Cloud VMs (Cap: 16)
+            </button>
+          </div>
+        </div>
+
+        <!-- Capacity Input -->
+        <div>
+          <label for="capacityInput" class="block text-sm font-semibold text-slate-700 mb-1.5">
+            Knapsack Capacity <span class="text-slate-400 font-normal">(Integer 1 – 10,000)</span>
+          </label>
+          <div class="relative">
+            <input
+              id="capacityInput"
+              type="number"
+              min="1"
+              max="10000"
+              step="1"
+              value="10"
+              class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+              placeholder="e.g. 10"
+            />
+            <span class="absolute right-3.5 top-2.5 text-xs font-mono text-slate-400">MAX LIMIT</span>
+          </div>
+        </div>
+
+        <!-- Dynamic Item List -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <label class="block text-sm font-semibold text-slate-700">
+              Candidate Items (<span id="itemCountBadge">0</span>/18)
+            </label>
+            <button type="button" id="addItemBtn" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
+              <span>+ Add Item</span>
+            </button>
+          </div>
+
+          <!-- Column Headers -->
+          <div class="grid grid-cols-12 gap-2 px-1 text-[11px] font-bold uppercase tracking-wider text-slate-400">
+            <div class="col-span-5">Item Name</div>
+            <div class="col-span-3">Weight</div>
+            <div class="col-span-3">Value</div>
+            <div class="col-span-1 text-center">Del</div>
+          </div>
+
+          <!-- Dynamic Rows Container -->
+          <div id="itemsContainer" class="space-y-2 max-h-[340px] overflow-y-auto pr-1">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Strict Input Validation Error Banner -->
+        <div id="validationErrorBox" class="hidden rounded-xl bg-red-50 border border-red-200 p-4 text-sm text-red-800 space-y-1.5">
+          <div class="flex items-center gap-2 font-bold text-red-900">
+            <svg class="w-4 h-4 text-red-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Invalid Input — Please Fix Before Running</span>
+          </div>
+          <ul id="validationErrorList" class="list-disc list-inside text-xs space-y-1 text-red-700 pl-1"></ul>
+        </div>
+
+        <!-- Exponential Complexity Note -->
+        <div id="performanceWarningBox" class="hidden rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-800">
+          <strong>Complexity Note:</strong> With more than 15 items, Brute Force checks up to <span class="font-mono font-bold">2^n</span> combinations. Items are capped at 18 so your browser stays fast.
+        </div>
+
+        <!-- Solve Button -->
+        <button id="solveBtn" type="button" class="w-full py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white font-semibold text-sm shadow-sm hover:shadow transition flex items-center justify-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span>Solve with All 4 Algorithms</span>
+        </button>
+      </section>
+
+      <!-- 4. All 4 Algorithms Tabs & 5. Live Comparison Table (Right 7 Columns) -->
+      <section class="lg:col-span-7 space-y-6">
+
+        <!-- Algorithm Switcher Card -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="border-b border-slate-200 bg-slate-50/80 p-2.5">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="tablist" aria-label="Algorithm Approaches">
+              <button type="button" role="tab" id="tab-bruteforce" data-algo="bruteforce" class="algo-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition text-center">
+                1. Brute Force
+              </button>
+              <button type="button" role="tab" id="tab-greedy" data-algo="greedy" class="algo-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition text-center">
+                2. Greedy Ratio
+              </button>
+              <button type="button" role="tab" id="tab-backtracking" data-algo="backtracking" class="algo-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition text-center">
+                3. Backtracking
+              </button>
+              <button type="button" role="tab" id="tab-dp" data-algo="dp" class="algo-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition text-center">
+                4. Dynamic Prog.
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Algorithm Details Panel -->
+          <div id="activeAlgorithmPanel" class="p-6 space-y-6">
+            <!-- Header & Big-O Badges -->
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-slate-100">
+              <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <h2 id="algoTitle" class="text-xl font-bold text-slate-900">Brute Force (Exhaustive Search)</h2>
+                  <span id="optimalityBadge" class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">
+                    Optimal Solution
+                  </span>
+                </div>
+                <p id="algoSubtitle" class="text-xs text-slate-500 mt-1">Explores all 2^n subsets recursively to guarantee the exact global maximum.</p>
+              </div>
+
+              <div class="flex flex-wrap sm:flex-col gap-2 shrink-0">
+                <div class="inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-mono">
+                  <span class="text-slate-400">Time:</span>
+                  <span id="timeComplexityBadge" class="font-bold text-amber-300">O(2^n)</span>
+                </div>
+                <div class="inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-mono border border-slate-200">
+                  <span class="text-slate-500">Space:</span>
+                  <span id="spaceComplexityBadge" class="font-bold text-indigo-700">O(n)</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Plain-Text Step-by-Step Explanation -->
+            <div class="bg-slate-50 rounded-xl p-5 border border-slate-200/80 space-y-2.5">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <span>How This Approach Works (Step by Step)</span>
+              </h3>
+              <ol id="algoStepsList" class="list-decimal list-inside space-y-1.5 text-sm text-slate-700 leading-relaxed">
+                <!-- Populated dynamically -->
+              </ol>
+            </div>
+
+            <!-- Computed Output Metrics -->
+            <div class="space-y-4">
+              <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500">Computed Result for Your Input</h3>
+
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-3.5">
+                  <span class="text-[11px] font-semibold text-indigo-600 uppercase block">Total Value</span>
+                  <span id="metricTotalValue" class="text-2xl font-extrabold font-mono text-indigo-950 mt-0.5 block">0</span>
+                </div>
+                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5">
+                  <span class="text-[11px] font-semibold text-slate-500 uppercase block">Weight Used</span>
+                  <span id="metricWeightUsed" class="text-xl font-bold font-mono text-slate-900 mt-0.5 block">0 / 10</span>
+                </div>
+                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5">
+                  <span class="text-[11px] font-semibold text-slate-500 uppercase block">Execution Time</span>
+                  <span id="metricExecTime" class="text-xl font-bold font-mono text-slate-900 mt-0.5 block">0.000 ms</span>
+                </div>
+                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-3.5">
+                  <span id="metricOpsLabel" class="text-[11px] font-semibold text-slate-500 uppercase block">Subsets Evaluated</span>
+                  <span id="metricOpsCount" class="text-xl font-bold font-mono text-slate-900 mt-0.5 block">0</span>
+                </div>
+              </div>
+
+              <!-- Visual Capacity Bar -->
+              <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-2">
+                <div class="flex items-center justify-between text-xs font-semibold">
+                  <span class="text-slate-600">Knapsack Capacity Utilization</span>
+                  <span id="capacityPercentLabel" class="font-mono text-indigo-600">0%</span>
+                </div>
+                <div class="w-full h-3.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/70">
+                  <div id="capacityProgressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <!-- Selected Items Badges -->
+              <div class="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Selected Items Packed</span>
+                  <span id="selectedCountLabel" class="text-xs font-mono text-slate-500">0 items</span>
+                </div>
+                <div id="selectedItemsContainer" class="flex flex-wrap gap-2">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+
+              <!-- Interactive DP Table Preview (Visible when Dynamic Programming tab is active) -->
+              <div id="dpTablePreviewWrapper" class="hidden bg-slate-900 text-slate-100 rounded-xl p-4 space-y-2.5 overflow-hidden">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                  <span class="text-xs font-mono font-semibold text-indigo-300">DP Tabulation Matrix Preview dp[i][w]</span>
+                  <span id="dpMatrixNote" class="text-[11px] text-slate-400">Highlighted cell = Optimal Value</span>
+                </div>
+                <div id="dpTableScrollArea" class="overflow-x-auto max-h-60 text-xs font-mono">
+                  <!-- Populated dynamically -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. All-4-Methods Live Summary Comparison Table -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6 space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-slate-900">All 4 Methods — Live Side-by-Side Comparison</h3>
+              <p class="text-xs text-slate-500">All four algorithms execute simultaneously on every input update. Click any row to inspect its details above.</p>
+            </div>
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg self-start sm:self-auto">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              4 / 4 Active
+            </span>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="border-b border-slate-200 text-[11px] font-bold uppercase tracking-wider text-slate-500 bg-slate-50">
+                  <th class="py-3 px-3 rounded-tl-lg">Algorithm Name</th>
+                  <th class="py-3 px-3">Value Found</th>
+                  <th class="py-3 px-3">Weight / Cap</th>
+                  <th class="py-3 px-3">Time</th>
+                  <th class="py-3 px-3">Space</th>
+                  <th class="py-3 px-3">Runtime</th>
+                  <th class="py-3 px-3 rounded-tr-lg">Optimality Status</th>
+                </tr>
+              </thead>
+              <tbody id="comparisonTableBody" class="divide-y divide-slate-100">
+                <!-- Populated dynamically -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 text-center text-xs text-slate-400 border-t border-slate-200 mt-8">
+    Algorithm Explorer • 0/1 Knapsack Cargo &amp; Resource Packing • Comparing Brute Force, Greedy, Branch &amp; Bound Backtracking, and Dynamic Programming.
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. PRESETS & ALGORITHM METADATA
+    // =========================================================================
+    const PRESETS = {
+      classic: {
+        capacity: 10,
+        items: [
+          { name: 'Laptop', weight: 3, value: 2000 },
+          { name: 'Camera', weight: 4, value: 3000 },
+          { name: 'Drone', weight: 6, value: 4000 },
+          { name: 'MedKit', weight: 5, value: 3500 }
+        ]
+      },
+      greedyTrap: {
+        // Greedy picks Item A (10kg, $60, ratio 6.0) + Item B (20kg, $100, ratio 5.0) = $160 (30kg used, 20kg wasted).
+        // Optimal (Brute Force, Backtracking, DP) picks Item B (20kg, $100) + Item C (30kg, $120) = $220 (50kg used)!
+        capacity: 50,
+        items: [
+          { name: 'Item A (High Ratio)', weight: 10, value: 60 },
+          { name: 'Item B (Medium)', weight: 20, value: 100 },
+          { name: 'Item C (Heavy Value)', weight: 30, value: 120 }
+        ]
+      },
+      cloudVm: {
+        capacity: 16,
+        items: [
+          { name: 'Auth Gateway (2GB)', weight: 2, value: 30 },
+          { name: 'Redis Cluster (4GB)', weight: 4, value: 55 },
+          { name: 'ML Inference (8GB)', weight: 8, value: 110 },
+          { name: 'Stream Worker (5GB)', weight: 5, value: 65 },
+          { name: 'Search Node (6GB)', weight: 6, value: 80 }
+        ]
+      }
+    };
+
+    const ALGO_ORDER = ['bruteforce', 'greedy', 'backtracking', 'dp'];
+
+    const ALGORITHM_METADATA = {
+      bruteforce: {
+        shortName: '1. Brute Force',
+        title: 'Brute Force (Exhaustive Recursion)',
+        subtitle: 'Recursively branches on every include/exclude decision (2^n subsets) to guarantee the exact global optimum.',
+        timeComplexity: 'O(2^n)',
+        spaceComplexity: 'O(n)',
+        opsLabel: 'Subsets Evaluated',
+        steps: [
+          'Start at item index i = 0 with currentWeight = 0, currentValue = 0, and an empty chosen list.',
+          'At each item i, recursively explore two branches: EXCLUDE item i, and INCLUDE item i (only if currentWeight + weight[i] <= capacity).',
+          'When reaching the base case (i == n), compare the valid subset total value against the best value found so far.',
+          'Return the subset that achieves the highest cumulative value across all 2^n possible combinations.'
+        ]
+      },
+      greedy: {
+        shortName: '2. Greedy Ratio',
+        title: 'Greedy Approach (Value-to-Weight Ratio)',
+        subtitle: 'Sorts items by density (value ÷ weight) descending and greedily packs items that fit.',
+        timeComplexity: 'O(n log n)',
+        spaceComplexity: 'O(n)',
+        opsLabel: 'Items Scanned',
+        steps: [
+          'Calculate the value-to-weight efficiency ratio (value / weight) for each candidate item.',
+          'Sort all items in descending order by their efficiency ratio in O(n log n) time.',
+          'Scan the sorted list once in O(n) time: if the item fits in the remaining capacity, pack it immediately.',
+          'Because 0/1 items cannot be split into fractions, Greedy is fast but can choose a locally attractive item that blocks a better overall combination.'
+        ]
+      },
+      backtracking: {
+        shortName: '3. Backtracking',
+        title: 'Backtracking (Branch & Bound Pruning)',
+        subtitle: 'Traverses a depth-first search tree sorted by density and prunes branches whose fractional upper bound cannot beat the best value.',
+        timeComplexity: 'O(2^n) worst / pruned',
+        spaceComplexity: 'O(n)',
+        opsLabel: 'Visited / Pruned',
+        steps: [
+          'Sort items by value-to-weight ratio descending so high-value feasible solutions are discovered early.',
+          'Explore the binary decision tree depth-first (Include vs. Exclude) while tracking bestValue.',
+          'At each node, compute an optimistic fractional upper bound of the maximum possible value achievable from remaining capacity.',
+          'If remaining capacity is negative OR upperBound <= bestValue, immediately PRUNE that entire subtree without exploring its children.'
+        ]
+      },
+      dp: {
+        shortName: '4. Dynamic Prog.',
+        title: 'Dynamic Programming (Bottom-Up 2D Table)',
+        subtitle: 'Builds an (n + 1) × (W + 1) tabulation matrix of optimal subproblems and backtracks to reconstruct chosen items.',
+        timeComplexity: 'O(n × W)',
+        spaceComplexity: 'O(n × W)',
+        opsLabel: 'DP Cells Filled',
+        steps: [
+          'Initialize a 2D table dp of size (n + 1) × (W + 1) with zeros, where dp[i][w] is the best value using the first i items within capacity w.',
+          'For each item i = 1..n and capacity w = 0..W: if weight[i] > w, carry forward dp[i - 1][w].',
+          'Otherwise, compute max(dp[i - 1][w], value[i] + dp[i - 1][w - weight[i]]) to pick the superior subproblem choice.',
+          'Backtrack from dp[n][W] up to row 1: whenever dp[i][w] != dp[i - 1][w], record item i as packed and subtract weight[i] from w.'
+        ]
+      }
+    };
+
+    // Application State
+    let currentItems = [];
+    let activeTab = 'bruteforce';
+    let latestResults = null;
+    let lastValidCapacity = 10;
+
+    // =========================================================================
+    // 2. INITIALIZATION & EVENT LISTENERS (Attached inside DOMContentLoaded)
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Preset button listeners
+      document.getElementById('presetClassicBtn').addEventListener('click', () => loadPreset('classic'));
+      document.getElementById('presetGreedyTrapBtn').addEventListener('click', () => loadPreset('greedyTrap'));
+      document.getElementById('presetCloudVmBtn').addEventListener('click', () => loadPreset('cloudVm'));
+
+      // Capacity input live listener
+      document.getElementById('capacityInput').addEventListener('input', () => {
+        runAllAlgorithmsAndRender();
+      });
+
+      // Add Item button listener
+      document.getElementById('addItemBtn').addEventListener('click', () => {
+        if (currentItems.length >= 18) {
+          showToast('Maximum of 18 items reached so exponential methods stay fast.');
+          return;
+        }
+        currentItems.push({
+          id: Date.now() + Math.random(),
+          name: `Item ${currentItems.length + 1}`,
+          weight: 2,
+          value: 25
+        });
+        renderItemRows();
+        runAllAlgorithmsAndRender();
+      });
+
+      // Solve button listener
+      document.getElementById('solveBtn').addEventListener('click', () => {
+        runAllAlgorithmsAndRender(true);
+      });
+
+      // Tab buttons listeners
+      document.querySelectorAll('.algo-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const algoKey = btn.getAttribute('data-algo');
+          if (algoKey) {
+            switchTab(algoKey);
+          }
+        });
+      });
+
+      // Load initial preset and run all 4 algorithms immediately
+      loadPreset('classic');
+    });
+
+    // =========================================================================
+    // 3. PRESET LOADING & DYNAMIC ITEM ROWS
+    // =========================================================================
+    function loadPreset(presetKey) {
+      const preset = PRESETS[presetKey];
+      if (!preset) return;
+      document.getElementById('capacityInput').value = preset.capacity;
+      currentItems = preset.items.map((item, idx) => ({
+        id: Date.now() + idx + Math.random(),
+        name: item.name,
+        weight: item.weight,
+        value: item.value
+      }));
+      renderItemRows();
+      runAllAlgorithmsAndRender();
+    }
+
+    function removeItemRow(index) {
+      if (currentItems.length <= 1) {
+        showToast('At least 1 item is required.');
+        return;
+      }
+      currentItems.splice(index, 1);
+      renderItemRows();
+      runAllAlgorithmsAndRender();
+    }
+
+    function renderItemRows() {
+      const container = document.getElementById('itemsContainer');
+      container.innerHTML = '';
+
+      currentItems.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'item-row grid grid-cols-12 gap-2 items-center bg-slate-50 p-2 rounded-xl border border-slate-200/80';
+
+        // Name cell
+        const nameCol = document.createElement('div');
+        nameCol.className = 'col-span-5';
+        const nameInput = document.createElement('input');
+        nameInput.type = 'text';
+        nameInput.value = item.name;
+        nameInput.placeholder = 'Item name';
+        nameInput.className = 'item-name w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500';
+        nameInput.addEventListener('input', (e) => {
+          currentItems[index].name = e.target.value;
+          runAllAlgorithmsAndRender();
+        });
+        nameCol.appendChild(nameInput);
+
+        // Weight cell
+        const weightCol = document.createElement('div');
+        weightCol.className = 'col-span-3';
+        const weightInput = document.createElement('input');
+        weightInput.type = 'number';
+        weightInput.min = '1';
+        weightInput.step = '1';
+        weightInput.value = item.weight;
+        weightInput.placeholder = 'Wt';
+        weightInput.className = 'item-weight w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500';
+        weightInput.addEventListener('input', (e) => {
+          currentItems[index].weight = e.target.value;
+          runAllAlgorithmsAndRender();
+        });
+        weightCol.appendChild(weightInput);
+
+        // Value cell
+        const valueCol = document.createElement('div');
+        valueCol.className = 'col-span-3';
+        const valueInput = document.createElement('input');
+        valueInput.type = 'number';
+        valueInput.min = '0';
+        valueInput.step = 'any';
+        valueInput.value = item.value;
+        valueInput.placeholder = 'Val';
+        valueInput.className = 'item-value w-full rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-xs font-mono text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500';
+        valueInput.addEventListener('input', (e) => {
+          currentItems[index].value = e.target.value;
+          runAllAlgorithmsAndRender();
+        });
+        valueCol.appendChild(valueInput);
+
+        // Delete button cell
+        const delCol = document.createElement('div');
+        delCol.className = 'col-span-1 flex justify-center';
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.title = 'Remove item';
+        delBtn.className = 'p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition';
+        delBtn.innerHTML = `
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        `;
+        delBtn.addEventListener('click', () => removeItemRow(index));
+        delCol.appendChild(delBtn);
+
+        row.appendChild(nameCol);
+        row.appendChild(weightCol);
+        row.appendChild(valueCol);
+        row.appendChild(delCol);
+        container.appendChild(row);
+      });
+
+      document.getElementById('itemCountBadge').textContent = currentItems.length;
+      const warnBox = document.getElementById('performanceWarningBox');
+      if (currentItems.length > 15) {
+        warnBox.classList.remove('hidden');
+      } else {
+        warnBox.classList.add('hidden');
+      }
+    }
+
+    // =========================================================================
+    // 4. STRICT INPUT VALIDATION
+    // =========================================================================
+    function validateInputs() {
+      const errors = [];
+      const rawCapacity = document.getElementById('capacityInput').value.trim();
+      const capacityNum = Number(rawCapacity);
+
+      if (
+        rawCapacity === '' ||
+        !Number.isFinite(capacityNum) ||
+        !Number.isInteger(capacityNum) ||
+        capacityNum < 1 ||
+        capacityNum > 10000
+      ) {
+        errors.push('Capacity must be a positive integer between 1 and 10,000.');
+      }
+
+      if (currentItems.length < 1) {
+        errors.push('Please add at least 1 candidate item.');
+      } else if (currentItems.length > 18) {
+        errors.push('Maximum 18 items allowed to prevent exponential browser freeze.');
+      }
+
+      const sanitizedItems = [];
+      currentItems.forEach((item, idx) => {
+        const rowLabel = `Item #${idx + 1}`;
+        const trimmedName = String(item.name ?? '').trim();
+        const rawWeight = String(item.weight ?? '').trim();
+        const rawValue = String(item.value ?? '').trim();
+        const weightNum = Number(rawWeight);
+        const valueNum = Number(rawValue);
+
+        if (trimmedName.length === 0) {
+          errors.push(`${rowLabel}: Name cannot be empty.`);
+        }
+        if (
+          rawWeight === '' ||
+          !Number.isFinite(weightNum) ||
+          !Number.isInteger(weightNum) ||
+          weightNum <= 0
+        ) {
+          errors.push(`${rowLabel} ("${trimmedName || 'Unnamed'}"): Weight must be a positive integer (> 0).`);
+        }
+        if (rawValue === '' || !Number.isFinite(valueNum) || valueNum < 0) {
+          errors.push(`${rowLabel} ("${trimmedName || 'Unnamed'}"): Value must be a non-negative number (≥ 0).`);
+        }
+
+        sanitizedItems.push({
+          index: idx,
+          name: trimmedName,
+          weight: weightNum,
+          value: valueNum
+        });
+      });
+
+      const errorBox = document.getElementById('validationErrorBox');
+      const errorList = document.getElementById('validationErrorList');
+
+      if (errors.length > 0) {
+        errorList.innerHTML = errors.map((err) => `<li>${escapeHtml(err)}</li>`).join('');
+        errorBox.classList.remove('hidden');
+        return { valid: false };
+      }
+
+      errorBox.classList.add('hidden');
+      errorList.innerHTML = '';
+      return {
+        valid: true,
+        capacity: capacityNum,
+        items: sanitizedItems
+      };
+    }
+
+    // =========================================================================
+    // 5. ALL FOUR KNAPSACK ALGORITHMS ENGINE
+    // =========================================================================
+
+    // Approach 1: Brute Force (Exhaustive Search) — O(2^n) time, O(n) space
+    function solveBruteForce(capacity, items) {
+      const t0 = performance.now();
+      const n = items.length;
+      let bestValue = 0;
+      let bestWeight = 0;
+      let bestSubset = [];
+      let subsetsEvaluated = 0;
+
+      function dfs(idx, curWeight, curValue, chosen) {
+        if (idx === n) {
+          subsetsEvaluated++;
+          if (curValue > bestValue || (curValue === bestValue && curWeight < bestWeight)) {
+            bestValue = curValue;
+            bestWeight = curWeight;
+            bestSubset = chosen.slice();
+          }
+          return;
+        }
+
+        // Branch 1: Exclude items[idx]
+        dfs(idx + 1, curWeight, curValue, chosen);
+
+        // Branch 2: Include items[idx] if it fits
+        if (curWeight + items[idx].weight <= capacity) {
+          chosen.push(items[idx]);
+          dfs(idx + 1, curWeight + items[idx].weight, curValue + items[idx].value, chosen);
+          chosen.pop();
+        }
+      }
+
+      dfs(0, 0, 0, []);
+      const t1 = performance.now();
+
+      return {
+        key: 'bruteforce',
+        totalValue: bestValue,
+        totalWeight: bestWeight,
+        selectedItems: bestSubset,
+        runtimeMs: t1 - t0,
+        opsDisplay: subsetsEvaluated.toLocaleString()
+      };
+    }
+
+    // Approach 2: Greedy Approach (Value-to-Weight Ratio) — O(n log n) time, O(n) space
+    function solveGreedy(capacity, items) {
+      const t0 = performance.now();
+      const sorted = items
+        .map((item) => ({
+          ...item,
+          ratio: item.value / item.weight
+        }))
+        .sort((a, b) => {
+          if (b.ratio !== a.ratio) return b.ratio - a.ratio;
+          return b.value - a.value;
+        });
+
+      let remaining = capacity;
+      let totalValue = 0;
+      let totalWeight = 0;
+      const selected = [];
+      let scanned = 0;
+
+      for (const item of sorted) {
+        scanned++;
+        if (item.weight <= remaining) {
+          selected.push(item);
+          remaining -= item.weight;
+          totalWeight += item.weight;
+          totalValue += item.value;
+        }
+      }
+
+      // Restore original input order for clean display
+      selected.sort((a, b) => a.index - b.index);
+      const t1 = performance.now();
+
+      return {
+        key: 'greedy',
+        totalValue,
+        totalWeight,
+        selectedItems: selected,
+        runtimeMs: t1 - t0,
+        opsDisplay: scanned.toLocaleString()
+      };
+    }
+
+    // Approach 3: Backtracking (Branch & Bound Pruning) — O(2^n) worst-case, O(n) space
+    function solveBacktracking(capacity, items) {
+      const t0 = performance.now();
+      const n = items.length;
+
+      // Sort by density descending to tighten upper bounds & find high values early
+      const sorted = items
+        .map((item) => ({
+          ...item,
+          ratio: item.value / item.weight
+        }))
+        .sort((a, b) => {
+          if (b.ratio !== a.ratio) return b.ratio - a.ratio;
+          return b.value - a.value;
+        });
+
+      let bestValue = 0;
+      let bestWeight = 0;
+      let bestSubset = [];
+      let nodesVisited = 0;
+      let branchesPruned = 0;
+
+      // Fractional knapsack upper bound from index idx onward
+      function computeUpperBound(idx, curWeight, curValue) {
+        let bound = curValue;
+        let weightSum = curWeight;
+        for (let i = idx; i < n; i++) {
+          if (weightSum + sorted[i].weight <= capacity) {
+            weightSum += sorted[i].weight;
+            bound += sorted[i].value;
+          } else {
+            const avail = capacity - weightSum;
+            bound += avail * sorted[i].ratio;
+            break;
+          }
+        }
+        return bound;
+      }
+
+      function branchAndBound(idx, curWeight, curValue, chosen) {
+        nodesVisited++;
+
+        if (curValue > bestValue || (curValue === bestValue && curWeight < bestWeight)) {
+          bestValue = curValue;
+          bestWeight = curWeight;
+          bestSubset = chosen.slice();
+        }
+
+        if (idx === n) return;
+
+        // Branch 1: Include sorted[idx] if feasible
+        if (curWeight + sorted[idx].weight <= capacity) {
+          chosen.push(sorted[idx]);
+          branchAndBound(
+            idx + 1,
+            curWeight + sorted[idx].weight,
+            curValue + sorted[idx].value,
+            chosen
+          );
+          chosen.pop();
+        } else {
+          branchesPruned++;
+        }
+
+        // Branch 2: Exclude sorted[idx] only if upper bound can strictly beat bestValue
+        const upperBound = computeUpperBound(idx + 1, curWeight, curValue);
+        if (upperBound > bestValue) {
+          branchAndBound(idx + 1, curWeight, curValue, chosen);
+        } else {
+          branchesPruned++;
+        }
+      }
+
+      branchAndBound(0, 0, 0, []);
+      bestSubset.sort((a, b) => a.index - b.index);
+      const t1 = performance.now();
+
+      return {
+        key: 'backtracking',
+        totalValue: bestValue,
+        totalWeight: bestWeight,
+        selectedItems: bestSubset,
+        runtimeMs: t1 - t0,
+        opsDisplay: `${nodesVisited} / ${branchesPruned}`
+      };
+    }
+
+    // Approach 4: Dynamic Programming (Bottom-Up 2D Table) — O(n * W) time, O(n * W) space
+    function solveDynamicProgramming(capacity, items) {
+      const t0 = performance.now();
+      const n = items.length;
+      const W = capacity;
+
+      // Build (n + 1) x (W + 1) tabulation matrix
+      const dp = Array.from({ length: n + 1 }, () => new Array(W + 1).fill(0));
+      let cellsComputed = 0;
+
+      for (let i = 1; i <= n; i++) {
+        const { weight, value } = items[i - 1];
+        for (let w = 0; w <= W; w++) {
+          cellsComputed++;
+          if (weight <= w) {
+            const includeVal = value + dp[i - 1][w - weight];
+            const excludeVal = dp[i - 1][w];
+            dp[i][w] = includeVal > excludeVal ? includeVal : excludeVal;
+          } else {
+            dp[i][w] = dp[i - 1][w];
+          }
+        }
+      }
+
+      // Reconstruct selected items by backtracking from dp[n][W]
+      const selected = [];
+      let remW = W;
+      let totalWeight = 0;
+      for (let i = n; i >= 1; i--) {
+        if (dp[i][remW] !== dp[i - 1][remW]) {
+          const item = items[i - 1];
+          selected.push(item);
+          remW -= item.weight;
+          totalWeight += item.weight;
+        }
+      }
+      selected.reverse();
+      const t1 = performance.now();
+
+      return {
+        key: 'dp',
+        totalValue: dp[n][W],
+        totalWeight,
+        selectedItems: selected,
+        runtimeMs: t1 - t0,
+        opsDisplay: cellsComputed.toLocaleString(),
+        dpTable: dp
+      };
+    }
+
+    // =========================================================================
+    // 6. ORCHESTRATOR & UI RENDERING
+    // =========================================================================
+    function runAllAlgorithmsAndRender(explicitClick = false) {
+      const validation = validateInputs();
+      if (!validation.valid) {
+        if (explicitClick) {
+          showToast('Please fix the highlighted input errors first.');
+        }
+        return;
+      }
+
+      const { capacity, items } = validation;
+      lastValidCapacity = capacity;
+
+      // Execute all 4 algorithms
+      const bfRes = solveBruteForce(capacity, items);
+      const greedyRes = solveGreedy(capacity, items);
+      const btRes = solveBacktracking(capacity, items);
+      const dpRes = solveDynamicProgramming(capacity, items);
+
+      // True optimal value (verified by DP / Brute Force / Backtracking)
+      const trueOptimalValue = dpRes.totalValue;
+
+      const resultsMap = {
+        bruteforce: { ...bfRes, isOptimal: bfRes.totalValue === trueOptimalValue },
+        greedy: { ...greedyRes, isOptimal: greedyRes.totalValue === trueOptimalValue },
+        backtracking: { ...btRes, isOptimal: btRes.totalValue === trueOptimalValue },
+        dp: { ...dpRes, isOptimal: dpRes.totalValue === trueOptimalValue }
+      };
+
+      latestResults = {
+        capacity,
+        items,
+        trueOptimalValue,
+        byAlgo: resultsMap
+      };
+
+      renderActiveTabPanel();
+      renderComparisonTable();
+    }
+
+    function switchTab(algoKey) {
+      activeTab = algoKey;
+      renderActiveTabPanel();
+      renderComparisonTable();
+    }
+
+    function renderActiveTabPanel() {
+      // Update tab button active styling
+      document.querySelectorAll('.algo-tab').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-algo') === activeTab;
+        if (isSelected) {
+          btn.className = 'algo-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition text-center bg-indigo-600 text-white shadow-sm';
+        } else {
+          btn.className = 'algo-tab px-3 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition text-center text-slate-600 hover:bg-white hover:text-slate-900';
+        }
+      });
+
+      if (!latestResults) return;
+
+      const meta = ALGORITHM_METADATA[activeTab];
+      const res = latestResults.byAlgo[activeTab];
+      const capacity = latestResults.capacity;
+
+      // Title, subtitle, complexity pills
+      document.getElementById('algoTitle').textContent = meta.title;
+      document.getElementById('algoSubtitle').textContent = meta.subtitle;
+      document.getElementById('timeComplexityBadge').textContent = meta.timeComplexity;
+      document.getElementById('spaceComplexityBadge').textContent = meta.spaceComplexity;
+
+      // Optimality badge
+      const optBadge = document.getElementById('optimalityBadge');
+      if (res.isOptimal) {
+        optBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800';
+        optBadge.textContent = 'Optimal Solution';
+      } else {
+        const diff = latestResults.trueOptimalValue - res.totalValue;
+        optBadge.className = 'inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-900';
+        optBadge.textContent = `Suboptimal Greedy (-${formatNumber(diff)} value)`;
+      }
+
+      // Step-by-step list
+      const stepsList = document.getElementById('algoStepsList');
+      stepsList.innerHTML = meta.steps.map((step) => `<li>${escapeHtml(step)}</li>`).join('');
+
+      // Metrics
+      document.getElementById('metricTotalValue').textContent = formatNumber(res.totalValue);
+      document.getElementById('metricWeightUsed').textContent = `${res.totalWeight} / ${capacity}`;
+      document.getElementById('metricExecTime').textContent = `${res.runtimeMs.toFixed(3)} ms`;
+      document.getElementById('metricOpsLabel').textContent = meta.opsLabel;
+      document.getElementById('metricOpsCount').textContent = res.opsDisplay;
+
+      // Capacity utilization bar
+      const pct = capacity > 0 ? Math.min(100, Math.round((res.totalWeight / capacity) * 100)) : 0;
+      document.getElementById('capacityPercentLabel').textContent = `${pct}% (${res.totalWeight} of ${capacity} units)`;
+      const bar = document.getElementById('capacityProgressBar');
+      bar.style.width = `${pct}%`;
+      bar.className = res.isOptimal
+        ? 'h-full bg-indigo-600 rounded-full transition-all duration-300'
+        : 'h-full bg-amber-500 rounded-full transition-all duration-300';
+
+      // Selected items chips
+      const selectedContainer = document.getElementById('selectedItemsContainer');
+      document.getElementById('selectedCountLabel').textContent = `${res.selectedItems.length} item${res.selectedItems.length === 1 ? '' : 's'}`;
+
+      if (res.selectedItems.length === 0) {
+        selectedContainer.innerHTML = '<span class="text-xs text-slate-400 italic">No items fit within the specified capacity.</span>';
+      } else {
+        selectedContainer.innerHTML = res.selectedItems
+          .map(
+            (item) => `
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-indigo-50 border border-indigo-200 text-xs">
+              <span class="font-bold text-indigo-950">${escapeHtml(item.name)}</span>
+              <span class="font-mono text-indigo-700 bg-white px-1.5 py-0.5 rounded border border-indigo-100">Wt: ${item.weight}</span>
+              <span class="font-mono text-emerald-700 bg-white px-1.5 py-0.5 rounded border border-emerald-100">Val: ${formatNumber(item.value)}</span>
+            </div>
+          `
+          )
+          .join('');
+      }
+
+      // Dynamic Programming Matrix Preview
+      const dpWrapper = document.getElementById('dpTablePreviewWrapper');
+      if (activeTab === 'dp' && res.dpTable) {
+        dpWrapper.classList.remove('hidden');
+        renderDpMatrixPreview(res.dpTable, latestResults.items, capacity);
+      } else {
+        dpWrapper.classList.add('hidden');
+      }
+    }
+
+    function renderDpMatrixPreview(dp, items, capacity) {
+      const scrollArea = document.getElementById('dpTableScrollArea');
+      const noteEl = document.getElementById('dpMatrixNote');
+      const n = items.length;
+
+      // Determine which capacity columns to display (all if W <= 25, or sample boundary columns if W > 25)
+      let cols = [];
+      if (capacity <= 25) {
+        for (let w = 0; w <= capacity; w++) cols.push(w);
+        noteEl.textContent = `Full (n+1) × (W+1) matrix shown • Bottom-right cell dp[${n}][${capacity}] = ${formatNumber(dp[n][capacity])}`;
+      } else {
+        for (let w = 0; w <= 8; w++) cols.push(w);
+        cols.push('...');
+        for (let w = capacity - 5; w <= capacity; w++) cols.push(w);
+        noteEl.textContent = `Showing columns 0..8 and ${capacity - 5}..${capacity} (W = ${capacity}) • Optimal dp[${n}][${capacity}] = ${formatNumber(dp[n][capacity])}`;
+      }
+
+      let html = '<table class="w-full border-collapse text-right">';
+      // Header row
+      html += '<thead><tr class="border-b border-slate-700 text-slate-400">';
+      html += '<th class="py-1.5 px-2 text-left sticky left-0 bg-slate-900">Item \\ Cap (w)</th>';
+      cols.forEach((col) => {
+        html += `<th class="py-1.5 px-2">${col}</th>`;
+      });
+      html += '</tr></thead><tbody class="divide-y divide-slate-800">';
+
+      for (let i = 0; i <= n; i++) {
+        const rowLabel = i === 0 ? '0 (Empty)' : `${i}. ${escapeHtml(items[i - 1].name)} (w=${items[i - 1].weight})`;
+        html += '<tr>';
+        html += `<td class="py-1.5 px-2 text-left text-slate-300 whitespace-nowrap sticky left-0 bg-slate-900 font-medium">${rowLabel}</td>`;
+        cols.forEach((col) => {
+          if (col === '...') {
+            html += '<td class="py-1.5 px-2 text-slate-500">…</td>';
+          } else {
+            const isOptimalCell = i === n && col === capacity;
+            const cellClass = isOptimalCell
+              ? 'py-1.5 px-2 font-bold bg-indigo-600 text-white rounded'
+              : 'py-1.5 px-2 text-slate-200';
+            html += `<td class="${cellClass}">${formatNumber(dp[i][col])}</td>`;
+          }
+        });
+        html += '</tr>';
+      }
+
+      html += '</tbody></table>';
+      scrollArea.innerHTML = html;
+    }
+
+    function renderComparisonTable() {
+      if (!latestResults) return;
+      const tbody = document.getElementById('comparisonTableBody');
+      const capacity = latestResults.capacity;
+
+      tbody.innerHTML = ALGO_ORDER.map((algoKey) => {
+        const meta = ALGORITHM_METADATA[algoKey];
+        const res = latestResults.byAlgo[algoKey];
+        const isCurrent = algoKey === activeTab;
+
+        const rowClass = isCurrent
+          ? 'bg-indigo-50/80 hover:bg-indigo-100/70 cursor-pointer transition font-medium'
+          : 'hover:bg-slate-50 cursor-pointer transition';
+
+        const statusBadge = res.isOptimal
+          ? '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800">Optimal</span>'
+          : '<span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-800">Suboptimal</span>';
+
+        return `
+          <tr data-row-algo="${algoKey}" class="${rowClass}">
+            <td class="py-3 px-3 font-semibold text-slate-900 whitespace-nowrap">
+              ${escapeHtml(meta.shortName)}
+              ${isCurrent ? '<span class="ml-1.5 text-[10px] uppercase tracking-wider text-indigo-600 font-bold">(Active)</span>' : ''}
+            </td>
+            <td class="py-3 px-3 font-mono font-bold text-indigo-950">${formatNumber(res.totalValue)}</td>
+            <td class="py-3 px-3 font-mono text-slate-700">${res.totalWeight} / ${capacity}</td>
+            <td class="py-3 px-3 font-mono text-xs text-slate-600">${escapeHtml(meta.timeComplexity)}</td>
+            <td class="py-3 px-3 font-mono text-xs text-slate-600">${escapeHtml(meta.spaceComplexity)}</td>
+            <td class="py-3 px-3 font-mono text-xs text-slate-700">${res.runtimeMs.toFixed(3)} ms</td>
+            <td class="py-3 px-3">${statusBadge}</td>
+          </tr>
+        `;
+      }).join('');
+
+      // Attach row click listeners
+      tbody.querySelectorAll('tr[data-row-algo]').forEach((row) => {
+        row.addEventListener('click', () => {
+          const algoKey = row.getAttribute('data-row-algo');
+          if (algoKey) switchTab(algoKey);
+        });
+      });
+    }
+
+    // =========================================================================
+    // 7. UTILITIES
+    // =========================================================================
+    let toastTimeout = null;
+    function showToast(message) {
+      const banner = document.getElementById('toastBanner');
+      const msgEl = document.getElementById('toastMessage');
+      msgEl.textContent = message;
+      banner.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 3200);
+    }
+
+    function formatNumber(num) {
+      if (!Number.isFinite(num)) return '0';
+      return Number.isInteger(num) ? num.toLocaleString() : num.toLocaleString(undefined, { maximumFractionDigits: 2 });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
